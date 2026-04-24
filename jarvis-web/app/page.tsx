@@ -272,13 +272,19 @@ export default function AegisInterface() {
   const [activeTab, setActiveTab] = useState('dashboard');
   const [stats, setStats] = useState({ cpu: 0, ramPercent: 0, vramPercent: 0, cpuTemp: 0, gpuTemp: 0 });
 
-  useEffect(() => {
+useEffect(() => {
     // PEGÁ ACÁ TU URL DE CLOUDFLARE (.trycloudflare.com)
     const socket = io("https://tu-url-de-cloudflare-aca.trycloudflare.com");
 
-    socket.on('telemetry-update', (data) => setStats(data));
-    return () => socket.disconnect();
-  }, []);
+    socket.on('telemetry-update', (data) => {
+      setStats(data);
+    });
+
+    // EL FIX: Agregamos llaves para que la función devuelva 'void'
+    return () => {
+      socket.disconnect();
+    };
+  }, []); // Asegurate de que este array vacío esté acá
 
   const navItems = [
     { id: 'dashboard', icon: 'dashboard', label: 'Dashboard' },
@@ -353,16 +359,6 @@ export default function AegisInterface() {
         <span className="text-cyan-700 font-black uppercase border-r-2 border-cyan-800 pr-3">Ultra 9 // RTX 5070 Ti</span>
         <span className="text-primary/30 font-black uppercase">V.4.2.0-HUD // HUDSON_CORE</span>
       </div>
-
-      <style jsx global>{`
-        @keyframes scanline { 0% { transform: translateY(-100%); } 100% { transform: translateY(100%); } }
-        .scanline { background: linear-gradient(to bottom, transparent, rgba(0, 210, 255, 0.2), transparent); height: 120px; animation: scanline 10s linear infinite; }
-        .bg-grid { background-image: linear-gradient(rgba(0, 210, 255, 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 210, 255, 0.1) 1px, transparent 1px); background-size: 40px 40px; }
-        .glass-panel { background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(30px); border: 0.5px solid rgba(0, 210, 255, 0.2); border-top: 1px solid rgba(0, 210, 255, 0.4); border-left: 1px solid rgba(0, 210, 255, 0.4); box-shadow: inset 0 0 25px rgba(0, 0, 0, 0.8), 0 15px 50px rgba(0, 0, 0, 0.7); }
-        .glow-text { text-shadow: 0 0 20px rgba(0, 210, 255, 0.7); }
-        .custom-scrollbar::-webkit-scrollbar { width: 3px; }
-        .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(0, 210, 255, 0.2); border-radius: 10px; }
-      `}</style>
     </div>
   );
 }
