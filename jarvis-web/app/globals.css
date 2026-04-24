@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 229, 226, 227;
+  --background-start-rgb: 10, 10, 11;
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: rgb(var(--background-start-rgb));
+  font-family: 'Space Grotesk', sans-serif;
+  overflow: hidden;
+}
+
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+.scanline {
+  background: linear-gradient(to bottom, transparent, rgba(0, 210, 255, 0.2), transparent);
+  height: 100px;
+  animation: scanline 8s linear infinite;
+}
+
+.bg-grid {
+  background-image: linear-gradient(rgba(0, 210, 255, 0.1) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(0, 210, 255, 0.1) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+::-webkit-scrollbar {
+  width: 2px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(165, 231, 255, 0.2);
+}
